@@ -8,6 +8,10 @@ MatTalk nimmt Gespräche auf, erstellt ein durchsuchbares Transkript und erkennt
 
 Im **MatLauncher** den Store öffnen, nach **MatTalk** suchen und **Installieren** wählen. Über den Launcher installierte Ausgaben bekommen dort auch ihre Updates.
 
+Bei der Erstinstallation über MatLauncher wählst du Autostart, Verhalten beim Schließen und unter Windows auch die Desktop-Verknüpfung. Bei einem Update bleiben die Optionen erhalten. Du findest sie unter **Einstellungen → Start**. Autostart und Tray sind anfangs ausgeschaltet. MatTalk startet keine Aufnahme von selbst.
+
+Für Online-Gespräche unter Windows **Neue Aufnahme → Mikrofon und PC-Ton** wählen. Unter **Wiedergabegerät** das Headset oder die Lautsprecher der Konferenz-App auswählen. **Alle Wiedergabegeräte (ohne MatTalk)** erfasst auf unterstützten Systemen auch andere Programme und Benachrichtigungen. Prüfe während der Wiedergabe den eigenen Pegel für **PC-Ton**. Bei **PC-Ton** allein bleibt das Mikrofon aus.
+
 Direkte Downloads der [aktuellen Version](https://github.com/Real-TTX/MatTalkDesktop/releases/tag/release-channel)
 
 | System | Installation |
@@ -33,14 +37,14 @@ Klicke in einem klaren, mindestens fünf Sekunden langen Beitrag auf den Spreche
 
 **Der Abgleich ist zunächst aus.** Er ist unabhängig vom Server für Gespräche.
 
-1. Auf dem ersten PC unter **Einstellungen → Stimmen → MatCloud** anmelden und den angezeigten Code im Browser prüfen.
-2. Den neuen persönlichen Schlüssel kopieren und sicher aufbewahren. Die Zustimmung zum Abgleich bestätigen und **Abgleich aktivieren** wählen.
-3. Auf jedem weiteren PC dasselbe Menü öffnen, mit demselben MatCloud-Konto anmelden und den Schlüssel vom ersten PC einfügen. Er ist auf einem verbundenen PC über **Anzeigen** oder **Kopieren** wieder verfügbar.
+1. **MatLauncher aktualisieren** und dort bei MatCloud anmelden. Wenn „Neue Apps gleich verbinden“ aktiv ist, übernimmt MatTalk die Anmeldung nach der Installation. Bei einer bestehenden Installation in MatTalk unten links **Bei MatCloud anmelden → Anmeldung vom MatLauncher übernehmen** wählen und das Konto im Launcher bestätigen. Eine vorhandene MatTalk-Anmeldung bleibt erhalten.
+2. **Erster PC** – unten links **MatCloud** öffnen, das Einverständnis der beteiligten Personen bestätigen und **Abgleich aktivieren** wählen. Den **Wiederherstellungsschlüssel** sicher aufbewahren.
+3. **Weiterer PC** – mit demselben Konto in MatTalk den Abgleich aktivieren und **Freigabe anfragen** wählen. Auf einem bereits eingerichteten PC **MatCloud → PC freigeben** öffnen. Nur bestätigen, wenn die Zahlen auf beiden Bildschirmen übereinstimmen. Das Zeitfenster beträgt fünf Minuten. Beide PCs benötigen MatTalk 0.3.2 oder neuer. Ist kein eingerichteter PC mehr verfügbar, lässt sich der gesicherte Schlüssel unter **Wiederherstellungsschlüssel verwenden** eingeben.
 4. MatTalk gleicht beim Start, nach Änderungen und im Leerlauf etwa alle zwei Minuten ab. Mit **Jetzt abgleichen** kann man den Abgleich sofort starten. Ohne Verbindung funktionieren die bereits gespeicherten Stimmen lokal.
 
-MatTalk verschlüsselt Namen und Stimmmerkmale vor der Übertragung. MatCloud erhält verschlüsselte Daten, Änderungszeiten und Geräteinformationen. Der persönliche Schlüssel bleibt auf den beteiligten Geräten. Beim Profilabgleich werden keine Aufnahmen, Transkripte oder Protokolle übertragen. Unabhängig davon können Namen Teil von exportierten oder an einen KI-Dienst gesendeten Texten sein.
+MatTalk verschlüsselt Namen und Stimmmerkmale vor der Übertragung. MatCloud erhält verschlüsselte Daten, Änderungszeiten und Geräteinformationen. Für die PC-Freigabe leitet MatCloud eine mit dem öffentlichen Schlüssel des neuen PCs verschlüsselte Kopie weiter. Der persönliche Schlüssel liegt nur auf den beteiligten Geräten im Klartext vor. Beim Profilabgleich werden keine Aufnahmen, Transkripte oder Protokolle übertragen. Unabhängig davon können Namen Teil von exportierten oder an einen KI-Dienst gesendeten Texten sein.
 
-Der Abgleich umfasst alle gespeicherten Profile und Löschungen. Bei gleichem Namen gilt die neuere Stimmprobe. Verwende für Personen mit demselben Vornamen unterschiedliche Anzeigenamen. **Pausieren** unterbricht den Abgleich auf diesem PC. **Verbindung entfernen** löscht die lokale Anmeldung und den lokalen Schlüssel. Bereits gespeicherte Profile und Namen in bestehenden Transkripten bleiben erhalten. Zum Löschen von Profilen auf allen verbundenen Geräten lösche sie unter **Stimmen** bei aktivem Abgleich und warte auf die Bestätigung des Abgleichs.
+Der Abgleich umfasst alle gespeicherten Profile und Löschungen. Bei gleichem Namen gilt die neuere Stimmprobe. Verwende für Personen mit demselben Vornamen unterschiedliche Anzeigenamen. **Pausieren** unterbricht den Abgleich auf diesem PC. **Abmelden** löscht die lokale Anmeldung und den lokalen Schlüssel. Bereits gespeicherte Profile und Namen in bestehenden Transkripten bleiben erhalten. Zum Löschen von Profilen auf allen verbundenen Geräten lösche sie unter **Stimmen** bei aktivem Abgleich und warte auf die Bestätigung des Abgleichs.
 
 ## Lokale Daten
 

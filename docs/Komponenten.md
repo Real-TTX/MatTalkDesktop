@@ -1,4 +1,4 @@
-# MatTalk Desktop 0.3.1 · Komponenten und Lizenzen
+# MatTalk Desktop 0.3.2 · Komponenten und Lizenzen
 
 Die installierte und die portable Ausgabe von MatTalk verwenden dieselbe lokale Bibliothek für das jeweilige Benutzerkonto. Die Deinstallation lässt gespeicherte Gespräche, Stimmprofile und heruntergeladene Komponenten im Benutzerdatenordner. Die Lizenztexte für die unten genannten Komponenten stehen am Ende dieser Datei. Weitere Hinweise zur Laufzeit und zu den mitgelieferten Bibliotheken enthält `Notices.txt` im selben Ordner.
 

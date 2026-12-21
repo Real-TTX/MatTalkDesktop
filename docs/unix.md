@@ -1,4 +1,4 @@
-# MatTalk Desktop 0.3.1 auf macOS und Linux
+# MatTalk Desktop 0.3.2 auf macOS und Linux
 
 Die Desktop-Pakete enthalten die .NET-Laufzeit und die Bibliotheken für Spracherkennung und Sprechertrennung. FFmpeg, FFprobe und FFplay müssen auf dem Computer installiert sein. Beim ersten lokalen Transkribieren fragt MatTalk vor dem Laden der Sprachmodelle nach. Für eine spätere Offline-Nutzung das gewünschte Modell bei bestehender Internetverbindung laden und mit einer Beispieldatei testen.
 
@@ -35,7 +35,12 @@ Die Lizenztexte stehen in `Komponenten.md` und `Notices.txt` im entpackten Ordne
 
 Um Stimmen wiederzuerkennen, einen klaren Gesprächsbeitrag auswählen, auf den Namen klicken und mit Zustimmung der Person die Option zum Merken aktivieren. Der Vergleich findet auf dem Gerät statt. Kurze, undeutliche oder überlappende Beiträge können unbenannt bleiben. Erkannte Namen vor der Weitergabe prüfen.
 
-Der Profilabgleich ist freiwillig. Unter **Einstellungen → Stimmen → MatCloud** anmelden, den persönlichen Schlüssel sicher verwahren und den Abgleich mit Zustimmung der beteiligten Personen aktivieren. Auf einem weiteren Gerät dasselbe MatCloud-Konto und denselben persönlichen Schlüssel verwenden. Der Abgleich überträgt verschlüsselte Namen und Stimmmerkmale. Aufnahmen und Transkripte bleiben bei diesem Vorgang auf dem Gerät. Löschungen werden beim nächsten Abgleich auch auf den anderen verbundenen Geräten übernommen.
+Der Profilabgleich ist freiwillig. Aufnahmen und Transkripte bleiben bei diesem Vorgang auf dem Gerät. Löschungen werden auf verbundene Geräte übertragen.
+
+1. **MatLauncher aktualisieren** und dort bei MatCloud anmelden. Wenn „Neue Apps gleich verbinden“ aktiv ist, übernimmt MatTalk die Anmeldung nach der Installation. Bei einer bestehenden Installation in MatTalk unten links **Bei MatCloud anmelden → Anmeldung vom MatLauncher übernehmen** wählen und das Konto im Launcher bestätigen. Eine vorhandene MatTalk-Anmeldung bleibt erhalten.
+2. **Erster PC** – unten links **MatCloud** öffnen, das Einverständnis der beteiligten Personen bestätigen und **Abgleich aktivieren** wählen. Den **Wiederherstellungsschlüssel** sicher aufbewahren.
+3. **Weiterer PC** – mit demselben Konto in MatTalk den Abgleich aktivieren und **Freigabe anfragen** wählen. Auf einem bereits eingerichteten PC **MatCloud → PC freigeben** öffnen. Nur bestätigen, wenn die Zahlen auf beiden Bildschirmen übereinstimmen. Das Zeitfenster beträgt fünf Minuten. Beide PCs benötigen MatTalk 0.3.2 oder neuer. Ist kein eingerichteter PC mehr verfügbar, lässt sich der gesicherte Schlüssel unter **Wiederherstellungsschlüssel verwenden** eingeben.
+4. MatTalk gleicht beim Start, nach Änderungen und im Leerlauf etwa alle zwei Minuten ab. Mit **Jetzt abgleichen** kann man den Abgleich sofort starten. Ohne Verbindung funktionieren die bereits gespeicherten Stimmen lokal.
 
 MatTalk speichert die Stimmprofile und die zugehörige Verbindung im lokalen Benutzerdatenordner verschlüsselt. Die versteckte Datei `.mattalk-voices.key` enthält den Schlüssel für diesen lokalen Speicher. Sie darf nur für das eigene Benutzerkonto zugänglich sein. Diese Datei ist vom persönlichen Schlüssel für den MatCloud-Abgleich zu unterscheiden. Wer ein Backup mit Datenbank und lokaler Schlüsseldatei besitzt, kann die darin gespeicherten Profile und Verbindungsdaten entschlüsseln. Die Gesprächsbibliothek und die Aufnahmen liegen ohne zusätzliche Verschlüsselung im selben Datenordner.
 
