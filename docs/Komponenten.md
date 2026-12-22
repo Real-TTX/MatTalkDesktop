@@ -1,14 +1,15 @@
-# MatTalk Desktop 0.3.2 · Komponenten und Lizenzen
+# MatTalk Desktop 0.3.3 · Komponenten und Lizenzen
 
 Die installierte und die portable Ausgabe von MatTalk verwenden dieselbe lokale Bibliothek für das jeweilige Benutzerkonto. Die Deinstallation lässt gespeicherte Gespräche, Stimmprofile und heruntergeladene Komponenten im Benutzerdatenordner. Die Lizenztexte für die unten genannten Komponenten stehen am Ende dieser Datei. Weitere Hinweise zur Laufzeit und zu den mitgelieferten Bibliotheken enthält `Notices.txt` im selben Ordner.
 
 ## Sprachmodelle
 
-Das Windows-Paket enthält Whisper Base, die Sprechersegmentierung, TitaNet Small und die Sprachaktivitätserkennung. Whisper Small lässt sich optional nachladen. Unter macOS und Linux lädt MatTalk die Modelle bei der ersten lokalen Nutzung nach Bestätigung herunter. Die Modellpakete stammen aus den unten verlinkten Veröffentlichungen von sherpa-onnx. MatTalk prüft die Dateien vor der Verwendung anhand ihrer SHA-256-Prüfsummen.
+Das Windows-Paket enthält Whisper Base und Small, die Sprechersegmentierung, TitaNet Small und die Sprachaktivitätserkennung. Whisper Large v3 Turbo lässt sich optional nachladen. Unter macOS und Linux lädt MatTalk die Modelle bei der ersten lokalen Nutzung nach Bestätigung herunter. Die ONNX-Modelle stammen von sherpa-onnx. Die GGML-Datei für Turbo stammt aus der Modellsammlung von whisper.cpp. MatTalk prüft die Dateien vor der Verwendung anhand ihrer SHA-256-Prüfsummen.
 
 | Aufgabe | Modell und Herkunft | Lizenz |
 | --- | --- | --- |
 | Transkription | [OpenAI Whisper](https://github.com/openai/whisper#license), mehrsprachig. Base oder Small mit quantisiertem Encoder und Decoder im [ONNX-Format von sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models) und zugehöriger Tokenliste. | [MIT](https://github.com/openai/whisper/blob/main/LICENSE) · © 2022 OpenAI |
+| Transkription mit Turbo | [OpenAI Whisper Large v3 Turbo](https://github.com/openai/whisper#available-models-and-languages), mehrsprachig. Quantisierte [GGML-Fassung Q5_0 für whisper.cpp](https://huggingface.co/ggerganov/whisper.cpp/blob/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo-q5_0.bin), Datei `ggml-large-v3-turbo-q5_0.bin`. | [MIT für die Modellgewichte](https://github.com/openai/whisper#license) · © 2022 OpenAI |
 | Sprecherwechsel | [pyannote segmentation 3.0](https://huggingface.co/pyannote/segmentation-3.0), trainiert von Séverin Baroudi. [ONNX-Konvertierung von sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/releases/tag/speaker-segmentation-models), Datei `model.onnx`. | MIT · © 2022 CNRS im ONNX-Paket und © 2023 CNRS in der [Modellvorlage](https://huggingface.co/csukuangfj/pyannote-models/blob/main/segmentation-3.0/LICENSE) |
 | Merkmale für Stimmprofile | [NVIDIA NeMo TitaNet Small 1.19.0](https://catalog.ngc.nvidia.com/orgs/nvidia/nemo/models/titanet_small/1.19.0), [ONNX-Konvertierung von sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/releases/tag/speaker-recongition-models), Datei `nemo_en_titanet_small.onnx`. | Die NVIDIA-Modellkarte verweist auf die [Apache-Lizenz 2.0 des NeMo-Toolkits](https://github.com/NVIDIA/NeMo/blob/main/LICENSE). |
 | Sprachpausen und Auswahl von Stimmproben | [Silero VAD](https://github.com/snakers4/silero-vad), Version 4. Die [ONNX-Fassung von sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/tree/master/scripts/silero_vad/v4) enthält den Zweig für 16 kHz, Datei `silero_vad.onnx`. | [MIT](https://github.com/snakers4/silero-vad/blob/master/LICENSE) · © 2020–heute Silero Team |
@@ -28,13 +29,15 @@ Unter macOS und Linux werden FFmpeg, FFprobe und FFplay aus einer lokalen Instal
 - Die Oberfläche verwendet MatDesktop, [Avalonia](https://github.com/AvaloniaUI/Avalonia) und [MicroCom](https://github.com/kekekeks/MicroCom). Für Grafik und Text kommen [SkiaSharp und HarfBuzzSharp](https://github.com/mono/SkiaSharp) zum Einsatz.
 - Die Anwendung enthält die [.NET-Laufzeit](https://github.com/dotnet/runtime). [NAudio](https://github.com/naudio/NAudio) übernimmt Windows-Audiofunktionen. [Tmds.DBus](https://github.com/tmds/Tmds.DBus) unterstützt die Desktop-Integration unter Linux.
 - Die Sprachverarbeitung verwendet [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) unter Apache 2.0, © 2019–2023 Xiaomi Corporation, und [ONNX Runtime](https://github.com/microsoft/onnxruntime) unter MIT.
+- Die Turbo-Transkription verwendet [Whisper.net 1.9.6](https://www.nuget.org/packages/Whisper.net/1.9.6) mit [Whisper.net.Runtime 1.9.6](https://www.nuget.org/packages/Whisper.net.Runtime/1.9.6) und der Paketabhängigkeit [Whisper.net.Runtime.Metal 1.9.6](https://www.nuget.org/packages/Whisper.net.Runtime.Metal/1.9.6) unter MIT, © 2024 sandrohanea.
+- Die native Laufzeit enthält [whisper.cpp](https://github.com/ggml-org/whisper.cpp/tree/96ec4d9823e9d0211944172da35f9f29134af990) mit [ggml](https://github.com/ggml-org/whisper.cpp/tree/96ec4d9823e9d0211944172da35f9f29134af990/ggml) unter MIT, © 2023–2026 The ggml authors.
 - Für die lokale Bibliothek werden [Microsoft.Data.Sqlite](https://github.com/dotnet/efcore), [SQLitePCLRaw](https://github.com/ericsink/SQLitePCL.raw) unter Apache 2.0, © 2014–2024 SourceGear, LLC, und [SQLite](https://sqlite.org/copyright.html) verwendet. Weitere Komponenten sind [Open XML SDK](https://github.com/dotnet/Open-XML-SDK) und [SharpZipLib](https://github.com/icsharpcode/SharpZipLib).
 
 ## Lizenztexte und Hinweise Dritter
 
 Die folgenden Originaltexte sind nach Komponenten gegliedert. Sie beziehen sich auf die jeweilige Komponente. Die Lizenz für das Gesamtprogramm wird dadurch nicht festgelegt.
 
-<details><summary>OpenAI Whisper · MIT</summary>
+<details><summary>OpenAI Whisper Base, Small und Large v3 Turbo · MIT</summary>
 
 [Originaldatei](https://raw.githubusercontent.com/openai/whisper/main/LICENSE)
 
@@ -42,6 +45,66 @@ Die folgenden Originaltexte sind nach Komponenten gegliedert. Sie beziehen sich 
 MIT License
 
 Copyright (c) 2022 OpenAI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+~~~~~~
+
+</details>
+
+<details><summary>Whisper.net, Whisper.net.Runtime und Whisper.net.Runtime.Metal 1.9.6 · MIT</summary>
+
+[Originaldatei](https://github.com/sandrohanea/whisper.net/blob/eb7fdccbe5cfd3ad2102f7360aed8621c0ea4902/LICENSE)
+
+~~~~~~text
+MIT License
+
+Copyright (c) 2024 sandrohanea
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+~~~~~~
+
+</details>
+
+<details><summary>whisper.cpp und ggml · MIT</summary>
+
+[whisper.cpp](https://github.com/ggml-org/whisper.cpp/blob/96ec4d9823e9d0211944172da35f9f29134af990/LICENSE) · [ggml](https://github.com/ggml-org/ggml/blob/master/LICENSE)
+
+~~~~~~text
+MIT License
+
+Copyright (c) 2023-2026 The ggml authors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

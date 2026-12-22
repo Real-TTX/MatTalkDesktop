@@ -1,4 +1,4 @@
-# MatTalk Desktop 0.3.2 auf macOS und Linux
+# MatTalk Desktop 0.3.3 auf macOS und Linux
 
 Die Desktop-Pakete enthalten die .NET-Laufzeit und die Bibliotheken für Spracherkennung und Sprechertrennung. FFmpeg, FFprobe und FFplay müssen auf dem Computer installiert sein. Beim ersten lokalen Transkribieren fragt MatTalk vor dem Laden der Sprachmodelle nach. Für eine spätere Offline-Nutzung das gewünschte Modell bei bestehender Internetverbindung laden und mit einer Beispieldatei testen.
 
@@ -27,7 +27,7 @@ Die Lizenztexte stehen in `Komponenten.md` und `Notices.txt` im entpackten Ordne
 
 ## Erster Test
 
-1. **Beispiel mit drei Stimmen ausprobieren** wählen und den Modelldownload bestätigen. Whisper Base benötigt etwa 255 MB Downloadvolumen, Whisper Small etwa 687 MB.
+1. **Beispiel mit drei Stimmen ausprobieren** wählen und den Modelldownload bestätigen. Ohne bereits vorhandene Modelle bietet MatTalk Whisper Small an (ca. 687 MB). Unter **Einstellungen → Allgemein** gibt es auch Base (ca. 255 MB) und Large v3 Turbo (ca. 621 MB). Für deutsche Sätze mit englischen Fachbegriffen empfehlen wir **Deutsch** und **Turbo**. Eigene Begriffe lassen sich mit Kommas getrennt eintragen.
 2. Nach der Transkription auf eine Zeitmarke klicken und die Wiedergabe prüfen.
 3. Über **Neue Aufnahme** das Mikrofon auswählen und eine kurze eigene Aufnahme erstellen. Auf macOS und Linux steht die Mikrofonaufnahme zur Verfügung. Die getrennte Aufnahme von Systemton und Mikrofon ist eine Windows-Funktion.
 
